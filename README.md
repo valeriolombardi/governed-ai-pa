@@ -7,9 +7,20 @@
 PICEE-PA is an independent, vendor-neutral **design proposal / public-administration application profile** for governing AI-initiated actions. It connects administrative authorization (purpose, process, delegation and accountability) to technical authorization (identity, capabilities, policy enforcement and runtime controls), one action at a time.
 
 Author: **Valerio Lombardi**  
-ORCID: **https://orcid.org/0009-0006-3949-6228**
+ORCID: **https://orcid.org/0009-0006-3949-6228**  
+Project Portal: **https://valeriolombardi.github.io/governed-ai-pa/** · [Interoperable Europe Portal](https://interoperable-europe.ec.europa.eu/collection/egovernment/solution/picee-pa)
 
-> Status: v1.3 reference implementation & empirical validation (EU AI Act Reg. 2024/1689 Art. 14, Consiglio di Stato Sent. 8472/2019 non-exclusivity, CAD D.Lgs. 82/2005, AgID ModI / PDND). Open research and technical framework for public administration.
+> Status: v1.3 reference implementation & empirical validation (EU AI Act Reg. 2024/1689 Art. 14, Legge 132/2025 Art. 14, AgID Guidelines Det. DG n. 169/2026, Consiglio di Stato Sent. 8472/2019 non-exclusivity, CAD D.Lgs. 82/2005, AgID ModI / PDND). Open research and technical framework for public administration.
+
+## Regulatory Alignment (Updated Dec 2026)
+
+PICEE-PA operationalizes accountability-by-design controls aligned with:
+- **EU AI Act (Regulation (EU) 2024/1689)** — human oversight (Art. 14), risk classification, logging and traceability;
+- **Italian AI Law (Legge 132/2025, Art. 14)** — transparency, traceability, and non-delegable human administrative accountability in public proceedings;
+- **AgID Guidelines for AI Adoption in Public Administration (Determinazione DG n. 169 of 9 November 2026, Art. 71 CAD)** — Plan-Do-Check-Act (PDCA / ISO/IEC 42001) governance led by the RTD, data quality prerequisites, adversarial robustness (*evasion* / *poisoning* / privacy risks), and human-in-the-command execution;
+- **Italian Administrative Jurisprudence & Digital Framework** — Consiglio di Stato Sent. 2270/2019 & 8472/2019, CAD (D.Lgs. 82/2005), AgID ModI / PDND, and public ICT procurement controls (D.Lgs. 36/2023).
+
+> Independent vendor-neutral research & open-source reference profile (*Under development* on the European Commission's Interoperable Europe Portal; not formally adopted by a PA).
 
 ## Why PICEE-PA
 
@@ -48,11 +59,12 @@ Two proposed interoperable artefacts are included:
 ## Citation
 
 If you use PICEE-PA, its specification, schemas or reference implementation,
-please cite the archived release:
+please cite the archived release (`v1.3.0`):
 
-> Lombardi, V. (2026). *PICEE-PA: Governed AI Execution for Public Administration* (v1.0.0). Zenodo. DOI: 10.5281/zenodo.22229330
+> Lombardi, V. (2026). *PICEE-PA: Governed AI Execution for Public Administration* (v1.3.0). Zenodo. DOI: 10.5281/zenodo.22897999
 
-DOI: **10.5281/zenodo.22229330**
+- **Release `v1.3.0` DOI:** **10.5281/zenodo.22897999**
+- **Concept / `v1.0.0` DOI:** **10.5281/zenodo.22229330**
 
 Citation metadata are also available in [`CITATION.cff`](CITATION.cff).
 
