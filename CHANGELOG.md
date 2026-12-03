@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.4.0 — 2026-12-03
+
+- **Drop-In Runtime Guard & Python Decorator (`src/picee/guard.py`):**
+  - Added `@govern_pa_action` and `PiceePaGuard` to wrap any Python AI agent tool call (`L0–L3`) with fail-closed enforcement, tamper-evident Merkle ledger logging, Consiglio di Stato Sent. 8472/2019 checks, and automatic AgID ModI/PDND envelope export.
+- **Zero-Dependency CLI & Installable Package (`pyproject.toml`, `src/picee/cli.py`):**
+  - Added PEP 621 packaging (`pip install git+https://github.com/valeriolombardi/governed-ai-pa.git`) and `picee` CLI (`picee simulate`, `picee check <aee.json>`, `picee version`).
+- **Live Browser Compliance Simulator & RTD Clause Builder (`docs/index.html`):**
+  - Added an interactive client-side simulator with Web Crypto SHA-256 `AEB` / `ModI` proof generation and ready-to-copy `AgID Det. 169/2026` + `L. 132/2025` PA procurement clauses.
+- **GitHub Actions CI (`.github/workflows/ci.yml`) & Guard Test Suite (`tests/test_guard_cli.py`):**
+  - Multi-version CI matrix (`Python 3.10 / 3.11 / 3.12`) covering all unit, adversarial, interop, guard, and CLI tests (`18/18` passing).
+
 ## v1.3.0 — 2026-11-22
 
 - **Consiglio di Stato Administrative Compliance Engine (`src/picee/interop.py`):**

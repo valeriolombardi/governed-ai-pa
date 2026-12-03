@@ -479,6 +479,68 @@
     </div>
 
 
+    <section id="simulator" style="margin:42px 0;padding:28px;background:#ffffff;border:1px solid #d9e2ec;border-radius:10px;box-shadow:0 4px 18px rgba(16,42,67,0.06);">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+        <div>
+          <span style="display:inline-block;background:#0b6bcb;color:#fff;font-size:0.75rem;font-weight:700;padding:3px 9px;border-radius:4px;letter-spacing:0.05em;">INTERACTIVE SIMULATOR · v1.4.0</span>
+          <h2 style="margin:8px 0 4px 0;">Test AI Action Compliance Live (EU AI Act · L. 132/2025 · AgID 169/2026)</h2>
+          <p style="margin:0;color:#486581;font-size:0.95rem;">Simulate fail-closed enforcement, Consiglio di Stato Sent. 8472/2019 non-exclusivity checks, and live Web Crypto SHA-256 <code>AEB</code> + <code>ModI</code> evidence bundles directly in your browser.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+        <button type="button" onclick="piceePreset('l0')" style="cursor:pointer;padding:7px 12px;border:1px solid #bcccdc;border-radius:6px;background:#f0f4f8;font-weight:600;color:#102a43;">Preset L0: Document Summary</button>
+        <button type="button" onclick="piceePreset('l2_no_rb')" style="cursor:pointer;padding:7px 12px;border:1px solid #f0b429;border-radius:6px;background:#fffbea;font-weight:600;color:#8d2b0b;">Preset L2: Update Without Rollback (DENY)</button>
+        <button type="button" onclick="piceePreset('l3_unapproved')" style="cursor:pointer;padding:7px 12px;border:1px solid #d64545;border-radius:6px;background:#ffeeee;font-weight:600;color:#780a0a;">Preset L3: Exclusive AI Act (DENY · CdS 8472/2019)</button>
+        <button type="button" onclick="piceePreset('l3_signed')" style="cursor:pointer;padding:7px 12px;border:1px solid #27ab83;border-radius:6px;background:#effcf6;font-weight:600;color:#0c6b58;">Preset L3: RUP Co-Signed + ModI (ALLOW)</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px;">
+        <label style="font-size:0.88rem;font-weight:600;color:#243b53;">Action Class
+          <select id="simClass" onchange="piceeRunSim()" style="width:100%;margin-top:4px;padding:8px;border:1px solid #bcccdc;border-radius:6px;">
+            <option value="L0">L0 — Assistive / Read / Summary</option>
+            <option value="L1">L1 — Preparatory / Triage</option>
+            <option value="L2">L2 — Reversible State Change</option>
+            <option value="L3" selected>L3 — Consequential / Legal / Financial Act</option>
+          </select>
+        </label>
+        <label style="font-size:0.88rem;font-weight:600;color:#243b53;">IPA Code &amp; UOR Office
+          <input id="simIpa" oninput="piceeRunSim()" value="C_F839_NA / UOR_DIGITALE" style="width:100%;margin-top:4px;padding:8px;border:1px solid #bcccdc;border-radius:6px;">
+        </label>
+        <label style="font-size:0.88rem;font-weight:600;color:#243b53;">Responsible Officer (RUP / Dirigente)
+          <input id="simRup" oninput="piceeRunSim()" value="Ing. RUP (CF: RSSMRA80A01F839X)" style="width:100%;margin-top:4px;padding:8px;border:1px solid #bcccdc;border-radius:6px;">
+        </label>
+        <label style="font-size:0.88rem;font-weight:600;color:#243b53;">Rollback Plan (Required for L2)
+          <select id="simRollback" onchange="piceeRunSim()" style="width:100%;margin-top:4px;padding:8px;border:1px solid #bcccdc;border-radius:6px;">
+            <option value="COMPENSATING_TRANSACTION">COMPENSATING_TRANSACTION (Registered)</option>
+            <option value="NONE">NONE (Missing)</option>
+          </select>
+        </label>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:18px;margin-bottom:16px;font-size:0.9rem;">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="simHumanSig" onchange="piceeRunSim()" checked>
+          <span><strong>eIDAS / SPID RUP Signature Present</strong> (EU AI Act Art. 14 · CAD Art. 24)</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="simExclusive" onchange="piceeRunSim()">
+          <span><strong>Exclusive Algorithmic Decision</strong> (Violates CdS Sent. 8472/2019)</span>
+        </label>
+      </div>
+
+      <div id="simBanner" style="padding:14px 16px;border-radius:8px;font-weight:700;margin-bottom:12px;"></div>
+      <pre id="simOutput" style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;font-size:0.82rem;line-height:1.45;margin:0;"></pre>
+
+      <div style="margin-top:24px;padding-top:18px;border-top:1px solid #e6edf5;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <h3 style="margin:0;">Clausola Standard Pronta per Capitolati &amp; Delibere PA (D.Lgs. 36/2023 · L. 132/2025 · Det. AgID 169/2026)</h3>
+          <button type="button" onclick="piceeCopyClause()" id="copyClauseBtn" style="cursor:pointer;padding:6px 12px;border:none;border-radius:6px;background:#102a43;color:#fff;font-weight:600;">Copia Clausola</button>
+        </div>
+        <textarea id="rtdClause" readonly rows="5" style="width:100%;padding:12px;border:1px solid #bcccdc;border-radius:6px;background:#f8fafc;font-family:inherit;font-size:0.86rem;color:#243b53;">Art. X — Governance, Tracciabilità e Controllo Umano sui Sistemi di IA: Ogni componente o agente di Intelligenza Artificiale integrato nella fornitura deve operare secondo architettura fail-closed per azioni ad impatto procedimentale (Classe L3), garantendo: (1) divieto assoluto di decisione algoritmica esclusiva ai sensi dell'art. 14 Reg. (UE) 2024/1689, dell'art. 14 L. 132/2025 e della giurisprudenza del Consiglio di Stato (Sent. 8472/2019); (2) imputazione nominativa al RUP/Dirigente con firma digitale qualificata/eIDAS ex art. 24 CAD; (3) registrazione immutabile e verificabile mediante hash-chain SHA-256 pre/post-esecuzione (profilo AEE/AEB conforme alle Linee Guida AgID Det. DG n. 169/2026 e interoperabilità ModI/PDND).</textarea>
+      </div>
+    </section>
+
     <h2>AEE and AEB</h2>
 
     <p>
@@ -635,11 +697,110 @@
 
     <div class="footer-inner">
       © 2026 Valerio Lombardi ·
-      PICEE-PA v1.3.0 ·
+      PICEE-PA v1.4.0 ·
       DOI 10.5281/zenodo.22897999
     </div>
 
   </footer>
+
+  <script>
+    async function sha256Hex(str) {
+      const buf = new TextEncoder().encode(str);
+      const digest = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function piceePreset(mode) {
+      const cls = document.getElementById("simClass");
+      const rb = document.getElementById("simRollback");
+      const sig = document.getElementById("simHumanSig");
+      const excl = document.getElementById("simExclusive");
+      if (mode === "l0") { cls.value = "L0"; rb.value = "NONE"; sig.checked = false; excl.checked = false; }
+      else if (mode === "l2_no_rb") { cls.value = "L2"; rb.value = "NONE"; sig.checked = true; excl.checked = false; }
+      else if (mode === "l3_unapproved") { cls.value = "L3"; rb.value = "COMPENSATING_TRANSACTION"; sig.checked = false; excl.checked = true; }
+      else { cls.value = "L3"; rb.value = "COMPENSATING_TRANSACTION"; sig.checked = true; excl.checked = false; }
+      piceeRunSim();
+    }
+
+    async function piceeRunSim() {
+      const actionClass = document.getElementById("simClass").value;
+      const ipa = document.getElementById("simIpa").value.trim() || "PA_SAMPLE_001";
+      const rup = document.getElementById("simRup").value.trim() || "RUP Non Specificato";
+      const rollback = document.getElementById("simRollback").value;
+      const hasSig = document.getElementById("simHumanSig").checked;
+      const exclusive = document.getElementById("simExclusive").checked;
+
+      let decision = "ALLOW";
+      let status = "executed";
+      let reason = "policy_satisfied";
+      const violations = [];
+
+      if ((actionClass === "L2" || actionClass === "L3") && exclusive) {
+        decision = "DENY"; status = "blocked";
+        violations.push("CdS_VIOLATION_8472: Strict prohibition of exclusive algorithmic decisions.");
+      }
+      if ((actionClass === "L2" || actionClass === "L3") && !hasSig) {
+        decision = decision === "DENY" ? "DENY" : "REVIEW";
+        status = decision === "DENY" ? "blocked" : "reviewed";
+        violations.push("EU_AI_ACT_ART14 / CAD_ART24: Missing eIDAS/SPID human RUP co-signature.");
+      }
+      if (actionClass === "L2" && rollback === "NONE") {
+        decision = "DENY"; status = "blocked";
+        violations.push("PICEE_L2_INVARIANTS: Reversible state change requires registered RollbackPlan.");
+      }
+      if (violations.length > 0) reason = violations[0];
+
+      const banner = document.getElementById("simBanner");
+      if (decision === "ALLOW") {
+        banner.style.background = "#effcf6";
+        banner.style.color = "#0c6b58";
+        banner.style.border = "1px solid #27ab83";
+        banner.textContent = "DECISION: ALLOW — Compliant under EU AI Act Art. 14, L. 132/2025, Det. AgID 169/2026 & CdS 8472/2019";
+      } else {
+        banner.style.background = "#ffeeee";
+        banner.style.color = "#780a0a";
+        banner.style.border = "1px solid #d64545";
+        banner.textContent = "FAIL-CLOSED BLOCK (" + decision + ") — " + reason;
+      }
+
+      const aee = {
+        aee_id: "aee-live-demo",
+        action_class: actionClass,
+        issuer_ipa_office: ipa,
+        responsible_officer: rup,
+        exclusive_algorithmic_decision: exclusive,
+        eidas_signature_present: hasSig,
+        rollback_strategy: rollback,
+        legal_framework: ["Reg. (UE) 2024/1689 Art. 14", "Legge 132/2025 Art. 14", "Det. AgID 169/2026", "CdS Sent. 8472/2019"]
+      };
+      const evidenceHash = await sha256Hex(JSON.stringify({ aee, decision, status, reason }));
+      const aeb = {
+        aeb_id: "aeb-live-" + evidenceHash.slice(0, 12),
+        decision: decision,
+        execution_status: status,
+        reason: reason,
+        merkle_evidence_sha256: evidenceHash,
+        modi_envelope: decision === "ALLOW" ? {
+          security_pattern: "INTEGRITY_REST_01",
+          issuer_ipa: ipa.split("/")[0].trim(),
+          imputation_rup: rup,
+          audit_digest: evidenceHash.slice(0, 32)
+        } : null
+      };
+      document.getElementById("simOutput").textContent = JSON.stringify({ AEE_Input: aee, AEB_Evidence_And_ModI: aeb }, null, 2);
+    }
+
+    function piceeCopyClause() {
+      const el = document.getElementById("rtdClause");
+      navigator.clipboard.writeText(el.value).then(() => {
+        const btn = document.getElementById("copyClauseBtn");
+        btn.textContent = "Copiata negli appunti!";
+        setTimeout(() => { btn.textContent = "Copia Clausola"; }, 2000);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", piceeRunSim);
+  </script>
 
 </body>
 

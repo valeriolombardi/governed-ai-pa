@@ -25,8 +25,14 @@ from .interop import (
     ConsiglioDiStatoValidator,
     InteropGateway
 )
+from .guard import (
+    GuardedOutcome,
+    PiceeGovernanceViolation,
+    PiceePaGuard,
+    govern_pa_action
+)
 
-__version__ = "1.3.0"
+__version__ = "1.4.0"
 __all__ = [
     "ActionClass",
     "Decision",
@@ -44,5 +50,9 @@ __all__ = [
     "AdministrativeImputation",
     "ModIInteropEnvelope",
     "ConsiglioDiStatoValidator",
-    "InteropGateway"
+    "InteropGateway",
+    "GuardedOutcome",
+    "PiceeGovernanceViolation",
+    "PiceePaGuard",
+    "govern_pa_action"
 ]

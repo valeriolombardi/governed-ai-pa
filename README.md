@@ -1,16 +1,51 @@
 # PICEE-PA - Governed AI Execution for Public Administration
 
+[![CI](https://github.com/valeriolombardi/governed-ai-pa/actions/workflows/ci.yml/badge.svg)](https://github.com/valeriolombardi/governed-ai-pa/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22897999.svg)](https://doi.org/10.5281/zenodo.22897999)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE-CODE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-3776ab.svg)](pyproject.toml)
 
 **Policy -> Identity -> Capability -> Execution -> Evidence**
 
-PICEE-PA is an independent, vendor-neutral **design proposal / public-administration application profile** for governing AI-initiated actions. It connects administrative authorization (purpose, process, delegation and accountability) to technical authorization (identity, capabilities, policy enforcement and runtime controls), one action at a time.
+PICEE-PA is an independent, vendor-neutral **open-source runtime guard & application profile** for governing AI-initiated actions in European and Italian Public Administration. It connects **administrative authorization** (purpose, legal basis, RUP/Dirigente imputation, non-exclusivity) to **technical execution controls** (bounded capability, delegation attenuation, fail-closed human oversight, SHA-256 Merkle evidence ledger, and AgID ModI/PDND envelope generation).
 
-Author: **Valerio Lombardi**  
-ORCID: **https://orcid.org/0009-0006-3949-6228**  
-Project Portal: **https://valeriolombardi.github.io/governed-ai-pa/** · [Interoperable Europe Portal](https://interoperable-europe.ec.europa.eu/collection/egovernment/solution/picee-pa)
+- **Try the Live Browser Simulator & RTD Clause Generator:** **[valeriolombardi.github.io/governed-ai-pa/#simulator](https://valeriolombardi.github.io/governed-ai-pa/#simulator)**
+- **European Commission Index:** [Interoperable Europe Portal](https://interoperable-europe.ec.europa.eu/collection/egovernment/solution/picee-pa)
+- **Author:** **Valerio Lombardi** ([ORCID 0009-0006-3949-6228](https://orcid.org/0009-0006-3949-6228))
 
-> Status: v1.3 reference implementation & empirical validation (EU AI Act Reg. 2024/1689 Art. 14, Legge 132/2025 Art. 14, AgID Guidelines Det. DG n. 169/2026, Consiglio di Stato Sent. 8472/2019 non-exclusivity, CAD D.Lgs. 82/2005, AgID ModI / PDND). Open research and technical framework for public administration.
+> Status: `v1.4.0` — Installable Python Guard (`@govern_pa_action`), `picee` CLI, Live Interactive Simulator, CI/CD, and full legal alignment (**EU AI Act Reg. 2024/1689 Art. 14**, **Legge 132/2025 Art. 14**, **AgID Guidelines Det. DG n. 169/2026**, **Consiglio di Stato Sent. 8472/2019**, **CAD D.Lgs. 82/2005**, **AgID ModI / PDND**).
+
+## 30-Second Quickstart (Zero Third-Party Dependencies)
+
+```bash
+pip install "git+https://github.com/valeriolombardi/governed-ai-pa.git"
+picee simulate
+```
+
+Wrap any AI agent tool or workflow function in 6 lines with fail-closed `EU AI Act Art. 14` & `CdS 8472/2019` enforcement:
+
+```python
+from picee import ActionClass, PiceePaGuard, govern_pa_action
+
+guard = PiceePaGuard(ipa_code="C_F839_NA", office_code="UOR_TRANSIZIONE_DIGITALE")
+
+@govern_pa_action(action="award.approve", action_class=ActionClass.L3, guard=guard)
+def issue_act(cig: str) -> dict:
+    return {"cig": cig, "status": "issued"}
+
+# Blocks without RUP co-signature or if flagged as exclusive algorithmic decision:
+outcome = issue_act("B123456789", governance={
+    "rup_name": "Ing. RUP",
+    "rup_tax_code": "RSSMRA80A01F839X",
+    "digital_signature_token": "eidas:spid:token-ok",
+    "is_exclusive_algorithmic": False,
+})
+print(outcome.aeb.evidence_hash, outcome.modi_envelope.message_id)
+```
+
+## Ready-to-Use RTD / Procurement Clause (`Det. AgID 169/2026` + `L. 132/2025`)
+
+Public Administrations (RTD, RUP, DPO) adopting AI tools or SaaS/agentic workflows can test compliance online in the **[Interactive Simulator & Clause Builder](https://valeriolombardi.github.io/governed-ai-pa/#simulator)** and copy the standardized tender/deliberation clause mapping `L0–L3` human-in-the-command gates, mandatory Merkle audit trail (`AEE`/`AEB`), and human accountability.
 
 ## Regulatory Alignment (Updated Dec 2026)
 

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "picee-pa"
+version = "1.4.0"
+description = "PICEE-PA: Governed AI Execution, Administrative Imputation & AgID ModI/PDND Compliance Guard for Public Administration"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [
+  {name = "Valerio Lombardi"}
+]
+keywords = [
+  "ai-governance",
+  "eu-ai-act",
+  "public-administration",
+  "agid",
+  "audit-trail",
+  "italy",
+  "pdnd",
+  "guardrails"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Legal Industry",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+  "Topic :: Software Development :: Libraries :: Python Modules"
+]
+
+[project.urls]
+Homepage = "https://valeriolombardi.github.io/governed-ai-pa/"
+Repository = "https://github.com/valeriolombardi/governed-ai-pa"
+"EU Interoperable Europe" = "https://interoperable-europe.ec.europa.eu/collection/egovernment/solution/picee-pa"
+
+[project.scripts]
+picee = "picee.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["picee*"]
