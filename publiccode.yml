@@ -1,4 +1,4 @@
-publiccodeYmlVersion: "0.3"
+publiccodeYmlVersion: "0"
 name: PICEE-PA
 url: https://github.com/valeriolombardi/governed-ai-pa
 landingURL: https://valeriolombardi.github.io/governed-ai-pa/
@@ -10,12 +10,10 @@ platforms:
   - mac
   - windows
 categories:
-  - compliance
   - it-security
   - it-development
 developmentStatus: beta
 softwareType: library
-usedBy: []
 roadmap: https://github.com/valeriolombardi/governed-ai-pa/releases
 description:
   en:
@@ -85,5 +83,4 @@ it:
     spid: true
   conforme:
     gdpr: true
-    lineeGuidaSicurezza: true
     modelloInteroperabilita: true
