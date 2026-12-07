@@ -14,8 +14,10 @@ from pathlib import Path
 from typing import List, Optional
 
 from . import __version__
+from .audit_report import generate_pa_audit_report
 from .enforcement import PiceeEnforcementEngine, parse_iso8601, sha256_canonical
 from .guard import PiceeGovernanceViolation, PiceePaGuard
+from .mcp import PiceeMcpMiddleware
 from .models import AEE, ActionClass, Approval, Capability, Decision, PolicyReference
 
 
@@ -67,7 +69,7 @@ def _simulate() -> int:
     def emit_decree(tender_id: str) -> dict:
         return {"tender_id": tender_id, "status": "issued"}
 
-    print("=== PICEE-PA v1.4.0 Live Compliance Simulation ===")
+    print(f"=== PICEE-PA v{__version__} Live Compliance Simulation ===")
     print("[Case 1] Exclusive algorithmic L3 procurement action WITHOUT RUP signature:")
     try:
         guard.execute_guarded(
@@ -106,12 +108,36 @@ def _simulate() -> int:
     return 0
 
 
+def _report() -> int:
+    guard = PiceePaGuard(ipa_code="C_F839_NA", office_code="UOR_TRANSIZIONE_DIGITALE", target_ipa="PDND_MODI_CAMPANIA")
+    mcp = PiceeMcpMiddleware(guard=guard)
+    mcp.register_tool("approve_award", lambda cig: {"cig": cig, "awarded": True}, action_class=ActionClass.L3)
+    mcp.handle_jsonrpc({
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": {"name": "approve_award", "arguments": {"cig": "B999888777", "_picee_governance": {
+            "rup_name": "Ing. RUP", "rup_tax_code": "RSSMRA80A01F839X",
+            "digital_signature_token": "sig", "is_exclusive_algorithmic": True
+        }}}
+    })
+    out = mcp.handle_jsonrpc({
+        "jsonrpc": "2.0", "id": 2, "method": "tools/call",
+        "params": {"name": "approve_award", "arguments": {"cig": "B999888777", "_picee_governance": {
+            "rup_name": "Ing. RUP", "rup_tax_code": "RSSMRA80A01F839X",
+            "digital_signature_token": "eidas:cms:valid-rup-signature-2026", "is_exclusive_algorithmic": False
+        }}}
+    })
+    _ = out
+    print(generate_pa_audit_report(guard.ledger, ipa_code="C_F839_NA", procedure_ref="VERIFICA_CONFORMITA_AI_GARA_B999888777"))
+    return 0
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(prog="picee", description="PICEE-PA Compliance & Governance CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("version", help="Print installed PICEE-PA version")
     sub.add_parser("simulate", help="Run fail-closed L3 compliance and AgID ModI simulation")
+    sub.add_parser("report", help="Generate a Markdown Relazione Tecnica di Conformita (L. 132/2025, Det. AgID 169/2026, Art. 116)")
 
     chk = sub.add_parser("check", help="Validate an AEE JSON envelope file")
     chk.add_argument("aee_file", type=Path, help="Path to AEE JSON file")
@@ -123,6 +149,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
     if args.command == "simulate":
         return _simulate()
+    if args.command == "report":
+        return _report()
     if args.command == "check":
         return _check_aee_json(args.aee_file, approved=args.approved)
     return 1

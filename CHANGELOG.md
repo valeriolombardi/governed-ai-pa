@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.0.0 — 2026-12-07
+
+- **MCP (`Model Context Protocol`) Governance Middleware (`src/picee/mcp.py`):**
+  - Added zero-dependency `PiceeMcpMiddleware` wrapping JSON-RPC `tools/call` agents with fail-closed `L0–L3` human oversight, Consiglio di Stato Sent. 8472/2019 checks, and signed `_picee_evidence` + ModI outputs.
+- **PA Compliance Audit Report Generator (`src/picee/audit_report.py`, `picee report`):**
+  - Deterministically compiles a Markdown *Relazione Tecnica di Conformità* aligned with `D.Lgs. 36/2023 Art. 116 / Allegato II.14`, `Legge 132/2025 Art. 14`, `AgID Det. DG n. 169/2026`, and `EU AI Act Art. 12 & 14`.
+- **Italian PA Reuse Catalog Standard (`publiccode.yml` + `italia/publiccode-parser-action`):**
+  - Added bilingual (`it`/`en`) `publiccode.yml` validated automatically in GitHub CI for **Developers Italia** indexing.
+
 ## v1.4.0 — 2026-12-03
 
 - **Drop-In Runtime Guard & Python Decorator (`src/picee/guard.py`):**

@@ -10,16 +10,18 @@
 PICEE-PA is an independent, vendor-neutral **open-source runtime guard & application profile** for governing AI-initiated actions in European and Italian Public Administration. It connects **administrative authorization** (purpose, legal basis, RUP/Dirigente imputation, non-exclusivity) to **technical execution controls** (bounded capability, delegation attenuation, fail-closed human oversight, SHA-256 Merkle evidence ledger, and AgID ModI/PDND envelope generation).
 
 - **Try the Live Browser Simulator & RTD Clause Generator:** **[valeriolombardi.github.io/governed-ai-pa/#simulator](https://valeriolombardi.github.io/governed-ai-pa/#simulator)**
+- **Developers Italia Metadata Standard:** Validated [`publiccode.yml`](publiccode.yml) (`0.3` + Italian extension `0.2`) for Italian Public Administration Reuse Catalog discovery
 - **European Commission Index:** [Interoperable Europe Portal](https://interoperable-europe.ec.europa.eu/collection/egovernment/solution/picee-pa)
 - **Author:** **Valerio Lombardi** ([ORCID 0009-0006-3949-6228](https://orcid.org/0009-0006-3949-6228))
 
-> Status: `v1.4.0` — Installable Python Guard (`@govern_pa_action`), `picee` CLI, Live Interactive Simulator, CI/CD, and full legal alignment (**EU AI Act Reg. 2024/1689 Art. 14**, **Legge 132/2025 Art. 14**, **AgID Guidelines Det. DG n. 169/2026**, **Consiglio di Stato Sent. 8472/2019**, **CAD D.Lgs. 82/2005**, **AgID ModI / PDND**).
+> Status: `v2.0.0` — Installable Python Guard (`@govern_pa_action`), **MCP (`tools/call`) Governance Middleware (`PiceeMcpMiddleware`)**, **Relazione di Conformità (`picee report` — Art. 116 D.Lgs. 36/2023 / Det. AgID 169/2026)**, `publiccode.yml` Developers Italia compliance, Live Interactive Simulator, and CI/CD (**EU AI Act Reg. 2024/1689 Art. 12–14**, **Legge 132/2025 Art. 14**, **AgID Guidelines Det. DG n. 169/2026**, **Consiglio di Stato Sent. 8472/2019**, **CAD D.Lgs. 82/2005**, **AgID ModI / PDND**).
 
 ## 30-Second Quickstart (Zero Third-Party Dependencies)
 
 ```bash
 pip install "git+https://github.com/valeriolombardi/governed-ai-pa.git"
 picee simulate
+picee report
 ```
 
 Wrap any AI agent tool or workflow function in 6 lines with fail-closed `EU AI Act Art. 14` & `CdS 8472/2019` enforcement:
@@ -41,6 +43,17 @@ outcome = issue_act("B123456789", governance={
     "is_exclusive_algorithmic": False,
 })
 print(outcome.aeb.evidence_hash, outcome.modi_envelope.message_id)
+```
+
+Wrap any **MCP (`tools/call`) agent** and generate an **Art. 116 / Det. AgID 169/2026 Compliance Audit Report**:
+
+```python
+from picee import ActionClass, PiceeMcpMiddleware, generate_pa_audit_report
+
+mcp = PiceeMcpMiddleware()
+mcp.register_tool("approve_award", lambda cig: {"cig": cig}, action_class=ActionClass.L3)
+# Blocks exclusive algorithmic calls; emits AEB SHA-256 + ModI proof when signed by RUP
+report_md = generate_pa_audit_report(mcp.guard.ledger, ipa_code="C_F839_NA")
 ```
 
 ## Ready-to-Use RTD / Procurement Clause (`Det. AgID 169/2026` + `L. 132/2025`)

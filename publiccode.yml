@@ -1,0 +1,89 @@
+publiccodeYmlVersion: "0.3"
+name: PICEE-PA
+url: https://github.com/valeriolombardi/governed-ai-pa
+landingURL: https://valeriolombardi.github.io/governed-ai-pa/
+softwareVersion: "2.0.0"
+releaseDate: "2026-12-07"
+platforms:
+  - web
+  - linux
+  - mac
+  - windows
+categories:
+  - compliance
+  - it-security
+  - it-development
+developmentStatus: beta
+softwareType: library
+usedBy: []
+roadmap: https://github.com/valeriolombardi/governed-ai-pa/releases
+description:
+  en:
+    localisedName: PICEE-PA
+    shortDescription: Fail-closed governance guard, MCP middleware, CLI and ModI/PDND audit engine for AI in Public Administration.
+    longDescription: >
+      PICEE-PA (Policy, Identity, Capability, Execution and Evidence for Public Administration)
+      is a vendor-neutral open-source runtime guard and application profile for governing
+      AI-initiated and agentic actions in public sector workflows.
+
+
+      It enforces EU AI Act Art. 12 and 14 human oversight, Italian Law 132/2025 Art. 14
+      accountability, AgID Guidelines Det. DG n. 169/2026 PDCA controls, and Consiglio di Stato
+      Sent. 8472/2019 non-exclusivity of algorithmic decisions through a zero-dependency Python
+      decorator (`@govern_pa_action`), an MCP JSON-RPC `tools/call` governance middleware,
+      a cryptographic SHA-256 Merkle evidence ledger, AgID ModI/PDND envelopes, and automated
+      Art. 116 D.Lgs. 36/2023 compliance reports.
+    documentation: https://github.com/valeriolombardi/governed-ai-pa/blob/main/spec/PICEE-PA-SPEC.md
+    features:
+      - Fail-closed L0-L3 execution guard (@govern_pa_action)
+      - MCP JSON-RPC tools/call governance middleware
+      - Mathematical delegation attenuation across agent chains
+      - Cryptographic SHA-256 Merkle evidence ledger (AEE and AEB)
+      - AgID ModI / PDND envelope export and Consiglio di Stato 8472/2019 checks
+      - Automated PA compliance audit report (Art. 116 D.Lgs. 36/2023 and Det. AgID 169/2026)
+  it:
+    localisedName: PICEE-PA
+    shortDescription: Guard runtime fail-closed, middleware MCP e generatore di evidenze ModI/PDND per AI nella PA.
+    longDescription: >
+      PICEE-PA (Policy, Identity, Capability, Execution and Evidence for Public Administration)
+      è un profilo applicativo open-source e un guard runtime indipendente per governare azioni
+      avviate da agenti e sistemi di Intelligenza Artificiale nella Pubblica Amministrazione.
+
+
+      Implementa controlli fail-closed allineati al Regolamento (UE) 2024/1689 (EU AI Act,
+      artt. 12 e 14), alla Legge 132/2025 (art. 14), alle Linee Guida AgID (Det. DG n. 169/2026)
+      e ai principi del Consiglio di Stato (Sent. 8472/2019 e 2270/2019), includendo un decoratore
+      Python senza dipendenze esterne (`@govern_pa_action`), middleware MCP (`tools/call`),
+      catena di evidenze crittografiche SHA-256 Merkle (`AEE`/`AEB`), buste AgID ModI/PDND e
+      generatore di Relazione Tecnica di Conformità ex art. 116 D.Lgs. 36/2023.
+    documentation: https://valeriolombardi.github.io/governed-ai-pa/
+    features:
+      - Controllo pre-esecuzione fail-closed per classi di rischio L0-L3
+      - Middleware MCP JSON-RPC per agenti AI con imputazione al RUP/Dirigente
+      - Divieto tecnico di decisione algoritmica esclusiva (CdS Sent. 8472/2019)
+      - Registro crittografico immutabile SHA-256 Merkle (AEE / AEB)
+      - Buste interoperabili AgID ModI / PDND e clausole pronte per capitolati RTD
+      - Generatore automatico di Relazione di Conformità L. 132/2025 e Det. AgID 169/2026
+legal:
+  license: Apache-2.0
+  mainCopyrightOwner: Valerio Lombardi
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - en
+    - it
+maintenance:
+  type: community
+  contacts:
+    - name: Valerio Lombardi
+it:
+  countryExtensionVersion: "0.2"
+  piattaforme:
+    anpr: false
+    cie: true
+    pagopa: false
+    spid: true
+  conforme:
+    gdpr: true
+    lineeGuidaSicurezza: true
+    modelloInteroperabilita: true

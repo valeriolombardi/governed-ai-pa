@@ -99,7 +99,7 @@ class TestGuardAndCli(unittest.TestCase):
     def test_05_cli_simulate_and_version(self):
         self.assertEqual(cli_main(["version"]), 0)
         self.assertEqual(cli_main(["simulate"]), 0)
-        self.assertEqual(__version__, "1.4.0")
+        self.assertEqual(__version__, "2.0.0")
 
 
 if __name__ == "__main__":

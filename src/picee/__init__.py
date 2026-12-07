@@ -31,8 +31,10 @@ from .guard import (
     PiceePaGuard,
     govern_pa_action
 )
+from .mcp import PiceeMcpMiddleware
+from .audit_report import generate_pa_audit_report
 
-__version__ = "1.4.0"
+__version__ = "2.0.0"
 __all__ = [
     "ActionClass",
     "Decision",
@@ -54,5 +56,7 @@ __all__ = [
     "GuardedOutcome",
     "PiceeGovernanceViolation",
     "PiceePaGuard",
-    "govern_pa_action"
+    "govern_pa_action",
+    "PiceeMcpMiddleware",
+    "generate_pa_audit_report"
 ]
