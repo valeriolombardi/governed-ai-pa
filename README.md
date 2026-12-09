@@ -1,7 +1,8 @@
 # PICEE-PA - Governed AI Execution for Public Administration
 
 [![CI](https://github.com/valeriolombardi/governed-ai-pa/actions/workflows/ci.yml/badge.svg)](https://github.com/valeriolombardi/governed-ai-pa/actions/workflows/ci.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22897999.svg)](https://doi.org/10.5281/zenodo.22897999)
+[![PyPI version](https://img.shields.io/pypi/v/picee-pa.svg)](https://pypi.org/project/picee-pa/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25014712.svg)](https://doi.org/10.5281/zenodo.25014712)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE-CODE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-3776ab.svg)](pyproject.toml)
 
@@ -19,7 +20,7 @@ PICEE-PA is an independent, vendor-neutral **open-source runtime guard & applica
 ## 30-Second Quickstart (Zero Third-Party Dependencies)
 
 ```bash
-pip install "git+https://github.com/valeriolombardi/governed-ai-pa.git"
+pip install picee-pa
 picee simulate
 picee report
 ```
